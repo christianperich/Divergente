@@ -29,15 +29,27 @@ export default function Nav() {
   };
   return (
     <>
-      <nav>
-        <a href="/">
-          <img src="/img/divergente.png" alt="" className="logo" />
+      <nav className="site-nav">
+        <a
+          className="site-brand"
+          href="/#inicio"
+          aria-label="Centro Divergente, inicio"
+        >
+          <img
+            src="/img/divergente.png"
+            alt="Centro Divergente"
+            className="logo"
+          />
         </a>
-        <div className="menu-center">
-          <a href="/">Inicio</a>
-          <a href="/quienes-somos">Quiénes somos</a>
+        <div className="site-menu">
+          <a href="/#nosotros">Nosotros</a>
+          <a href="/#enfoque">Enfoque</a>
+          <a href="/#principios">Principios</a>
+          {/*<a href="/#equipo">Equipo</a>
+          <a href="/#cursos">Cursos</a>*/}
+          <a href="/#contacto">Contacto</a>
         </div>
-        <div className="menu">
+        <div className="site-account">
           {isAuthenticated ? (
             <>
               <a className="link" onClick={handleClick}>

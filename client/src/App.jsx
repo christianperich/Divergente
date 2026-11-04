@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { BrowserRouter as Router, Navigate, Route, Routes } from "react-router-dom";
 
 import Nav from "./components/Nav";
 import Dashboard from "./pages/Dashboard";
@@ -12,7 +12,6 @@ import Evaluaciones from "./pages/Evaluaciones";
 import NuevoUsuario from "./pages/NuevoUsuario";
 import Unauthorized from "./pages/Unauthorized";
 import Landing from "./pages/Landing";
-import QuienesSomos from "./pages/QuienesSomos";
 import Profesionales from "./pages/Profesionales";
 import CursoOnline from "./pages/Cursos/CursoOnline";
 import CoregulacionYEducacionEmocional from "./pages/Cursos/CoregulacionYEducacionEmocional";
@@ -24,7 +23,7 @@ function App() {
         <Nav></Nav>
         <Routes>
           <Route path="/" element={<Landing />} />
-          <Route path="/quienes-somos" element={<QuienesSomos />} />
+          <Route path="/quienes-somos" element={<Navigate to="/#nosotros" replace />} />
           <Route path="/profesionales" element={<Profesionales />} />
           <Route path="/curso-online" element={<CursoOnline />} />
           <Route
