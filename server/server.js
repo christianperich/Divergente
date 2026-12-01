@@ -17,7 +17,7 @@ connectDB();
 app.use(cookieParser());
 
 app.use(cors());
-app.use("/", mainRouter);
+app.use("/api", mainRouter);
 
 app.listen(process.env.PORT || 3000, () => {
   console.log(`Servidor corriendo en http://localhost:${process.env.PORT}`);
