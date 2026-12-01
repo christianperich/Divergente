@@ -45,8 +45,8 @@ export default function Nav() {
           <a href="/#nosotros">Nosotros</a>
           <a href="/#enfoque">Enfoque</a>
           <a href="/#principios">Principios</a>
-          {/*<a href="/#equipo">Equipo</a>
-          <a href="/#cursos">Cursos</a>*/}
+          <a href="/#equipo">Equipo</a>
+          {/*<a href="/#cursos">Cursos</a>*/}
           <a href="/#contacto">Contacto</a>
         </div>
         <div className="site-account">

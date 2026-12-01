@@ -55,6 +55,64 @@
   min-width: 160px;
 }
 
+.admin-password-section {
+  margin: 0 0 1.5rem;
+  padding: 1.25rem;
+}
+
+.admin-password-section h1 {
+  margin: 0 0 1rem;
+  color: rgb(72, 77, 94);
+  font-size: 1.35rem;
+}
+
+.admin-password-section form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1rem;
+  max-width: 760px;
+}
+
+.admin-password-section label {
+  align-self: end;
+  font-weight: 600;
+  color: rgb(72, 77, 94);
+}
+
+.admin-password-section select,
+.admin-password-section input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+}
+
+.admin-password-section button,
+.admin-password-section form p {
+  grid-column: 1 / -1;
+}
+
+.admin-password-section button {
+  justify-self: start;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: rgb(72, 77, 94);
+  color: white;
+  cursor: pointer;
+}
+
+.admin-password-section button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.admin-password-section form p {
+  margin: 0;
+}
+
 /* Bloque principal: tabla de atenciones */
 .admin-table-section {
   margin-bottom: 1.5rem;
@@ -256,6 +314,15 @@
 }
 
 @media (max-width: 500px) {
+  .admin-password-section form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-password-section button,
+  .admin-password-section form p {
+    grid-column: auto;
+  }
+
   .admin-table-section table {
     min-width: 600px;
   }

@@ -30,6 +30,30 @@ const equipo = [
     foto: "/img/marjorie.jpg",
     bio: "Educadora diferencial, diplomada en inclusión educativa y cofundadora de Centro Divergente.",
   },
+  {
+    nombre: "Yaritza Clavero",
+    rol: "Terapeuta ocupacional",
+    foto: "/img/yaritza.jpg",
+    bio: "Terapeuta Ocupacional con experiencia en evaluación e intervención de niños, niñas y adolescentes neurodivergentes. Mis intervenciones se orientan a promover la autonomía, independencia, participación y bienestar, considerando las características, intereses y necesidades de cada persona.",
+  },
+  {
+    nombre: "Camila San Martín",
+    rol: "Psicóloga",
+    foto: "/img/camila.jpg",
+    bio: "Psicóloga clínica integrativa, foco en estrés de minorías e interseccionalidad. Trabajo con autismo (y concurrencias) TOC, sexualidad y género, ansiedad, educación sexual y afectiva.",
+  },
+  {
+    nombre: "Cynthia Jarpa",
+    rol: "Fonoaudióloga",
+    foto: "/img/cynthia.jpg",
+    bio: "Fonoaudióloga, especializada en atención infanto-juvenil de trastornos del neurodesarrollo  como; Autismo, Trastorno del Desarrollo del Lenguaje, Apraxia del Habla Infantil, entre otros.",
+  },
+  {
+    nombre: "Christian Perich",
+    rol: "Administrador",
+    foto: "/img/chris.jpg",
+    bio: "Ingeniero en Administración de Empresas, con experiencia en gestión de proyectos y capacitaciones. Encargado de la gestión administrativa del centro.",
+  },
 ];
 
 export default function Landing() {
@@ -169,8 +193,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/*Equipo de trabajo
-
       <section className="home-team" id="equipo">
         <div className="team-heading">
           <div>
@@ -196,7 +218,6 @@ export default function Landing() {
           ))}
         </div>
       </section>
-*/}
 
       {/*
       <section className="home-course" id="cursos">

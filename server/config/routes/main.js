@@ -268,6 +268,50 @@ router.get("/profesionales", async (req, res) => {
   return res.status(200).json(profesionales);
 });
 
+// Herramientas administrativas para gestionar cuentas de profesionales.
+router.get("/admin/profesionales", authRequired, async (req, res) => {
+  if (req.user.role !== "admin") {
+    return res.status(403).json({ message: "Acceso solo para administradores" });
+  }
+
+  try {
+    const profesionales = await Profesional.find({ role: "profesional" })
+      .select("nombre email role")
+      .sort({ nombre: 1 });
+    return res.status(200).json(profesionales);
+  } catch (err) {
+    console.error("Error al obtener profesionales para administración:", err);
+    return res.status(500).json({ message: "Error al obtener profesionales" });
+  }
+});
+
+router.put("/admin/profesionales/:id/password", authRequired, async (req, res) => {
+  if (req.user.role !== "admin") {
+    return res.status(403).json({ message: "Acceso solo para administradores" });
+  }
+
+  const { password } = req.body;
+  if (typeof password !== "string" || password.length < 8) {
+    return res.status(400).json({
+      message: "La contraseña debe tener al menos 8 caracteres",
+    });
+  }
+
+  try {
+    const profesional = await Profesional.findById(req.params.id);
+    if (!profesional) {
+      return res.status(404).json({ message: "Profesional no encontrado" });
+    }
+
+    profesional.password = await bcrypt.hash(password, 10);
+    await profesional.save();
+    return res.status(200).json({ message: "Contraseña actualizada correctamente" });
+  } catch (err) {
+    console.error("Error al cambiar la contraseña:", err);
+    return res.status(500).json({ message: "Error al cambiar la contraseña" });
+  }
+});
+
 router.get("/user-data/:id", async (req, res) => {
   const { id } = req.params;
   const user = await Usuario.findOne({ _id: id });
