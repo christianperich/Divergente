@@ -128,16 +128,16 @@ export default function Admin({ user }) {
       </header>
 
       <section className="admin-password-section card">
-        <h1>Cambiar contraseña de un profesional</h1>
+        <h1>Cambiar contraseña de una cuenta</h1>
         <form onSubmit={handlePasswordChange}>
-          <label htmlFor="password-profesional">Profesional</label>
+          <label htmlFor="password-profesional">Cuenta</label>
           <select
             id="password-profesional"
             value={profesionalSeleccionado}
             onChange={(event) => setProfesionalSeleccionado(event.target.value)}
             required
           >
-            <option value="">Selecciona un profesional</option>
+            <option value="">Selecciona una cuenta</option>
             {profesionales.map((profesional) => (
               <option key={profesional._id} value={profesional._id}>
                 {profesional.nombre} ({profesional.email})

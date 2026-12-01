@@ -268,14 +268,14 @@ router.get("/profesionales", async (req, res) => {
   return res.status(200).json(profesionales);
 });
 
-// Herramientas administrativas para gestionar cuentas de profesionales.
+// Herramientas administrativas para gestionar cuentas.
 router.get("/admin/profesionales", authRequired, async (req, res) => {
   if (req.user.role !== "admin") {
     return res.status(403).json({ message: "Acceso solo para administradores" });
   }
 
   try {
-    const profesionales = await Profesional.find({ role: "profesional" })
+    const profesionales = await Profesional.find()
       .select("nombre email role")
       .sort({ nombre: 1 });
     return res.status(200).json(profesionales);
