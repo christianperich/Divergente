@@ -38,7 +38,8 @@ export default function Admin({ user }) {
         setProfesionales(response.data);
       } catch (err) {
         setPasswordMensaje(
-          err.response?.data?.message || "No se pudieron cargar los profesionales.",
+          err.response?.data?.message ||
+            "No se pudieron cargar los profesionales.",
         );
       }
     };
@@ -127,6 +128,31 @@ export default function Admin({ user }) {
         </div>
       </header>
 
+      <section className="admin-table-section">
+        <TodasLasAtencionesAdmin
+          sesiones={sesiones}
+          updateSesiones={updateSesiones}
+          updateAdminVisualization={updateAdminVisualization}
+        />
+      </section>
+
+      <div className="admin-resumen-grid">
+        <div className="admin-resumen-mensual">
+          <ResumenMensual
+            sesiones={sesiones}
+            yearActivo={yearActivo}
+            mesActivo={mesActivo}
+          />
+        </div>
+        <div className="admin-montos-prof">
+          <ResumenMensualProfesionales
+            sesiones={sesiones}
+            yearActivo={yearActivo}
+            mesActivo={mesActivo}
+          />
+        </div>
+      </div>
+
       <section className="admin-password-section card">
         <h1>Cambiar contraseña de una cuenta</h1>
         <form onSubmit={handlePasswordChange}>
@@ -167,37 +193,15 @@ export default function Admin({ user }) {
             required
           />
 
-          <button type="submit" disabled={guardandoPassword || profesionales.length === 0}>
+          <button
+            type="submit"
+            disabled={guardandoPassword || profesionales.length === 0}
+          >
             {guardandoPassword ? "Guardando..." : "Cambiar contraseña"}
           </button>
           {passwordMensaje && <p role="status">{passwordMensaje}</p>}
         </form>
       </section>
-
-      <section className="admin-table-section">
-        <TodasLasAtencionesAdmin
-          sesiones={sesiones}
-          updateSesiones={updateSesiones}
-          updateAdminVisualization={updateAdminVisualization}
-        />
-      </section>
-
-      <div className="admin-resumen-grid">
-        <div className="admin-resumen-mensual">
-          <ResumenMensual
-            sesiones={sesiones}
-            yearActivo={yearActivo}
-            mesActivo={mesActivo}
-          />
-        </div>
-        <div className="admin-montos-prof">
-          <ResumenMensualProfesionales
-            sesiones={sesiones}
-            yearActivo={yearActivo}
-            mesActivo={mesActivo}
-          />
-        </div>
-      </div>
     </main>
   );
 }
